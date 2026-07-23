@@ -105,7 +105,6 @@ end
 --===[[ End ]]===--
 
 --===[[ Updates UI ]]===--
--- Themed to match command UI, with dark transparent Start button and white developer text
 local ScreenGui = Instance.new("ScreenGui")
 local MainFrame = Instance.new("Frame")
 local Title = Instance.new("TextLabel")
@@ -121,45 +120,28 @@ local DevUser = Instance.new("TextLabel")
 local DevInsta = Instance.new("TextLabel")
 local IconCorner = Instance.new("UICorner")
 
--- Exact colors from command UI
-local bgColor      = Color3.fromRGB(18, 18, 22)   -- main background
-local elemColor    = Color3.fromRGB(26, 26, 32)   -- element background
-local accentColor  = Color3.fromRGB(130, 130, 145) -- accent (stroke)
-local textColor    = Color3.fromRGB(235, 235, 240) -- main text (white)
-local subTextColor = Color3.fromRGB(150, 150, 165) -- subtext (gray)
-local goldColor    = Color3.fromRGB(255, 215, 0)   -- developer gold (keep)
-
 local TARGET_USERNAME = "DAVID_BLOX65" 
 local DISPLAY_NAME = "Rx0xboss5_41ZEN"
 local INSTA_ID = "Discord: @kaiserr0318"
 
 ScreenGui.Parent = game:GetService("CoreGui")
 ScreenGui.Name = "AJ_Maintenance"
-ScreenGui.ResetOnSpawn = false
 
 MainFrame.Name = "MainFrame"
 MainFrame.Parent = ScreenGui
-MainFrame.BackgroundColor3 = bgColor
+MainFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
 MainFrame.Position = UDim2.new(0.5, -150, 0.5, -140)
 MainFrame.Size = UDim2.new(0, 300, 0, 280)
 MainFrame.Active = true
-MainFrame.Draggable = true
+MainFrame.Draggable = true 
 
--- Corners = 15 (same as command UI)
 UICorner.CornerRadius = UDim.new(0, 15)
 UICorner.Parent = MainFrame
-
--- Subtle stroke (same as command UI)
-local frameStroke = Instance.new("UIStroke")
-frameStroke.Color = accentColor
-frameStroke.Thickness = 1.5
-frameStroke.Transparency = 0.35
-frameStroke.Parent = MainFrame
 
 Title.Parent = MainFrame
 Title.Size = UDim2.new(1, 0, 0, 45)
 Title.Text = "XDEMIC"
-Title.TextColor3 = textColor
+Title.TextColor3 = Color3.fromRGB(255, 50, 50)
 Title.TextSize = 22
 Title.Font = Enum.Font.GothamBold
 Title.BackgroundTransparency = 1
@@ -168,7 +150,7 @@ ProblemText.Parent = MainFrame
 ProblemText.Position = UDim2.new(0, 15, 0, 50)
 ProblemText.Size = UDim2.new(0, 270, 0, 40)
 ProblemText.Text = " Added-song/phonk"
-ProblemText.TextColor3 = subTextColor
+ProblemText.TextColor3 = Color3.fromRGB(220, 220, 220)
 ProblemText.TextWrapped = true
 ProblemText.TextSize = 14
 ProblemText.Font = Enum.Font.GothamMedium
@@ -178,7 +160,7 @@ DevTitle.Parent = MainFrame
 DevTitle.Position = UDim2.new(0, 15, 0, 95)
 DevTitle.Size = UDim2.new(0, 270, 0, 20)
 DevTitle.Text = "Developer 👑"
-DevTitle.TextColor3 = goldColor
+DevTitle.TextColor3 = Color3.fromRGB(255, 215, 0)
 DevTitle.TextSize = 16
 DevTitle.Font = Enum.Font.GothamBold
 DevTitle.TextXAlignment = Enum.TextXAlignment.Left
@@ -186,7 +168,7 @@ DevTitle.BackgroundTransparency = 1
 
 DevFrame.Name = "DevFrame"
 DevFrame.Parent = MainFrame
-DevFrame.BackgroundColor3 = elemColor
+DevFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
 DevFrame.Position = UDim2.new(0, 15, 0, 120)
 DevFrame.Size = UDim2.new(0, 270, 0, 85)
 
@@ -212,12 +194,11 @@ DevIcon.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
 IconCorner.CornerRadius = UDim.new(1, 0)
 IconCorner.Parent = DevIcon
 
--- All developer text = white
 DevName.Parent = DevFrame
 DevName.Position = UDim2.new(0, 80, 0, 12)
 DevName.Size = UDim2.new(0, 180, 0, 20)
 DevName.Text = DISPLAY_NAME
-DevName.TextColor3 = textColor
+DevName.TextColor3 = Color3.fromRGB(255, 255, 255)
 DevName.TextSize = 17
 DevName.Font = Enum.Font.GothamBold
 DevName.TextXAlignment = Enum.TextXAlignment.Left
@@ -227,7 +208,7 @@ DevUser.Parent = DevFrame
 DevUser.Position = UDim2.new(0, 80, 0, 32)
 DevUser.Size = UDim2.new(0, 180, 0, 20)
 DevUser.Text = "@" .. TARGET_USERNAME
-DevUser.TextColor3 = textColor
+DevUser.TextColor3 = Color3.fromRGB(180, 180, 180)
 DevUser.TextSize = 13
 DevUser.Font = Enum.Font.Gotham
 DevUser.TextXAlignment = Enum.TextXAlignment.Left
@@ -237,43 +218,22 @@ DevInsta.Parent = DevFrame
 DevInsta.Position = UDim2.new(0, 80, 0, 52)
 DevInsta.Size = UDim2.new(0, 180, 0, 20)
 DevInsta.Text = INSTA_ID
-DevInsta.TextColor3 = textColor
+DevInsta.TextColor3 = Color3.fromRGB(255, 120, 210)
 DevInsta.TextSize = 13
 DevInsta.Font = Enum.Font.GothamMedium
 DevInsta.TextXAlignment = Enum.TextXAlignment.Left
 DevInsta.BackgroundTransparency = 1
 
--- Start button: dark background, 50% transparent, white text, with white outline
 ExitBtn.Parent = MainFrame
 ExitBtn.Position = UDim2.new(0.5, -70, 0, 220)
 ExitBtn.Size = UDim2.new(0, 140, 0, 40)
-ExitBtn.BackgroundColor3 = bgColor
-ExitBtn.BackgroundTransparency = 0.5
+ExitBtn.BackgroundColor3 = Color3.fromRGB(255, 50, 50)
 ExitBtn.Text = "Start🎀"
-ExitBtn.TextColor3 = textColor
+ExitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 ExitBtn.Font = Enum.Font.GothamBold
-ExitBtn.TextSize = 16
 
 local btnCorner = Instance.new("UICorner")
-btnCorner.CornerRadius = UDim.new(0, 10)
 btnCorner.Parent = ExitBtn
-
--- ★ White outline for the Start button ★
-local btnStroke = Instance.new("UIStroke")
-btnStroke.Color = Color3.fromRGB(255, 255, 255)   -- white
-btnStroke.Thickness = 2
-btnStroke.Transparency = 0.2
-btnStroke.Parent = ExitBtn
-
--- Hover effect: slightly less transparent
-ExitBtn.MouseEnter:Connect(function()
-    ExitBtn.BackgroundTransparency = 0.3
-end)
-ExitBtn.MouseLeave:Connect(function()
-    ExitBtn.BackgroundTransparency = 0.5
-end)
-
--- Original behavior: wait for click, then destroy
 ExitBtn.MouseButton1Click:Wait() 
 ScreenGui:Destroy()
 --===[[ End ]]===--
